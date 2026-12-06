@@ -3,7 +3,7 @@
   "schema_version": 1,
   "kind": "amesh.model-card-index",
   "authority": "display_only",
-  "generated_at": "2026-10-04T03:35:36Z",
+  "generated_at": "2026-10-04T16:48:29Z",
   "repository": "https://github.com/byollm/modelcards",
   "cards": [
     {
@@ -24,6 +24,26 @@
       },
       "amesh_profile_ids": [
         "yukon-qwen3_6-27b-mixed4bit"
+      ]
+    },
+    {
+      "id": "qwen3.8-27b-abliterated",
+      "name": "Qwen 3.8 27B Abliterated",
+      "path": "cards/qwen3.8-27b-abliterated.json",
+      "sha256": "fd830d10e3a7e7d33b54920ce8973ecbd94edf825460c991b8324b1b2cead858",
+      "model_type": "dense",
+      "display": {
+        "type_symbol": "square.stack.3d.up",
+        "capability_symbols": {
+          "chat": "bubble.left.and.bubble.right",
+          "speculation": "bolt.fill",
+          "streaming": "waveform",
+          "thinking": "point.3.connected.trianglepath.dotted",
+          "tools": "wrench.and.screwdriver"
+        }
+      },
+      "amesh_profile_ids": [
+        "yukon-qwen3_8-27b-abliterated-mtp-4bit"
       ]
     },
     {
