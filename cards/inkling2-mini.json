@@ -1,0 +1,712 @@
+{
+  "$schema": "../schemas/model-card.schema.json",
+  "schema_version": 1,
+  "kind": "amesh.model-card",
+  "id": "inkling2-mini",
+  "name": "Inkling2 Mini",
+  "model_type": "mixture_of_experts",
+  "display": {
+    "type_symbol": "square.stack.3d.up",
+    "capability_symbols": {
+      "chat": "bubble.left.and.bubble.right",
+      "speculation": "bolt.fill",
+      "streaming": "waveform",
+      "thinking": "point.3.connected.trianglepath.dotted",
+      "tools": "wrench.and.screwdriver"
+    }
+  },
+  "selection": {
+    "policy": "fastest_validated",
+    "metric": "decode_tokens_per_second",
+    "required_checks": [
+      "local_output_fidelity",
+      "openai_api",
+      "streaming",
+      "usage",
+      "output_limit",
+      "stream_cancel_recovery",
+      "typed_tool_continuation",
+      "gui_launch",
+      "private_mesh"
+    ],
+    "comparable_fields": [
+      "target.notes",
+      "hardware",
+      "sampling",
+      "concurrency",
+      "workload_id",
+      "measurement.method",
+      "measurement.cache_policy",
+      "measurement.includes_reasoning"
+    ],
+    "fallback_policy": "visible_reason_required",
+    "default_workload_id": "fml-macstudio-ok-128-greedy",
+    "default_workload_label": "OK prompt, 128 greedy tokens"
+  },
+  "recipes": [
+    {
+      "id": "inkling2-mini-4bit",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "inkling2-mini-4bit-ok128-20261225",
+        "inkling2-mini-4bit-affine-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0. A later rebuild remeasured this same 4-bit directory after gather_qmm started deriving bits. binary_sha256 above is only the first serial binary. The later executable SHA-256 was not recorded. Warm median 75.509."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "inkling2-mini",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "MLX affine 4-bit, group size 64",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/inkling2-mini on the Mac Studio. About 16 GB. model_type inkling2_loop."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped."
+    },
+    {
+      "id": "inkling2-mini-2bit",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "inkling2-mini-2bit-ok128-20261225",
+        "inkling2-mini-2bit-affine-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0. A later rebuild remeasured this same mixed 2-bit directory on the binary that derives affine bits. binary_sha256 above is only the first serial binary. The later executable SHA-256 was not recorded. Warm median 71.888."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "inkling2-mini-2bit",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "mixed affine; root bits 8, some expert projections at 2 bits",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/inkling2-mini-2bit on the Mac Studio. About 9.7 GB. model_type inkling2_loop."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped."
+    },
+    {
+      "id": "inkling2-mini-3bit",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "inkling2-mini-3bit",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "mixed affine; root bits 8, some expert projections at 3 bits",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/inkling2-mini-3bit on the Mac Studio. About 13 GB. The loader rejected the scales."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "failed",
+          "evidence_ids": [
+            "inkling2-mini-3bit-fail-20261225"
+          ],
+          "notes": "Load failed before any token. The error named bits=2 while this directory's expert projections are marked 3-bit."
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only. No speed was recorded."
+    },
+    {
+      "id": "inkling2-mini-3bit-derived",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "inkling2-mini-3bit-derived-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "notes": "This later binary's executable SHA-256 was not recorded. Do not reuse c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114; that digest is only the earlier serial binary. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. The worktree was dirty, so the commit does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; completed samples reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "inkling2-mini-3bit",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "mixed affine; root bits 8; 72 expert projections at 3-bit group 64; 286 other projections at 8-bit group 64",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the same local directory ~/models/inkling2-mini-3bit on the Mac Studio, about 13 GB. The earlier recipe failed because gather_qmm forced bits 2. This recipe is that directory after bits and group size are derived from the tensor shapes."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Warm median 71.588 is slower than the 4-bit pack at 75.509 on the same later binary. Both cache checks were true."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "inkling2-mini-4bit-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T10:48:45Z",
+      "recipe_ids": [
+        "inkling2-mini-4bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 75.496,
+        "minimum": 75.465,
+        "maximum": 75.559
+      },
+      "notes": "Warm decode_tok_s samples: 75.465 / 75.496 / 75.559. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "inkling2-mini-2bit-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T10:48:58Z",
+      "recipe_ids": [
+        "inkling2-mini-2bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 71.734,
+        "minimum": 71.73,
+        "maximum": 71.752
+      },
+      "notes": "Warm decode_tok_s samples: 71.734 / 71.752 / 71.730. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "inkling2-mini-3bit-fail-20261225",
+      "kind": "local_functional",
+      "state": "failed",
+      "recorded_at": "2026-12-25T10:48:59Z",
+      "recipe_ids": [
+        "inkling2-mini-3bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf load of ~/models/inkling2-mini-3bit",
+      "notes": "Error: [gather_qmm] The shapes of the weight and scales are incompatible based on bits and group_size. w.shape() == (128,2304,216) and scales.shape() == (128,2304,36) with group_size=64 and bits=2. No decode samples."
+    },
+    {
+      "id": "inkling2-mini-4bit-affine-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T11:43:14Z",
+      "recipe_ids": [
+        "inkling2-mini-4bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 75.509,
+        "minimum": 75.439,
+        "maximum": 75.673
+      },
+      "notes": "Warm decode_tok_s samples: 75.673 / 75.509 / 75.439. rounds=0 drafted=0 accepted=0. Receipt ~/runs/fml-100-remote-mac/inkling2-mini-4bit-affine-fix.stdout.log on the Mac Studio. The executable SHA-256 of this binary was not recorded. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "inkling2-mini-2bit-affine-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T11:43:34Z",
+      "recipe_ids": [
+        "inkling2-mini-2bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 71.888,
+        "minimum": 71.869,
+        "maximum": 71.944
+      },
+      "notes": "Warm decode_tok_s samples: 71.944 / 71.888 / 71.869. rounds=0 drafted=0 accepted=0. Receipt ~/runs/fml-100-remote-mac/inkling2-mini-2bit-affine-fix.stdout.log on the Mac Studio. The executable SHA-256 of this binary was not recorded. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "inkling2-mini-3bit-derived-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T11:42:54Z",
+      "recipe_ids": [
+        "inkling2-mini-3bit-derived"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 71.588,
+        "minimum": 71.542,
+        "maximum": 71.603
+      },
+      "notes": "Warm decode_tok_s samples: 71.542 / 71.588 / 71.603. rounds=0 drafted=0 accepted=0. Receipt ~/runs/fml-100-remote-mac/inkling2-mini-3bit-affine-fix.stdout.log on the Mac Studio. The executable SHA-256 of this binary was not recorded. This is not an API, tool, or GUI result."
+    }
+  ]
+}

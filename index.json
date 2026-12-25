@@ -3,9 +3,81 @@
   "schema_version": 1,
   "kind": "amesh.model-card-index",
   "authority": "display_only",
-  "generated_at": "2026-10-04T03:35:36Z",
+  "generated_at": "2026-12-25T13:26:20Z",
   "repository": "https://github.com/byollm/modelcards",
   "cards": [
+    {
+      "id": "inkling2-mini",
+      "name": "Inkling2 Mini",
+      "path": "cards/inkling2-mini.json",
+      "sha256": "8a8f962fdc93a168aec19b83cf95410aa2a671cde29e6db833e7ebf9271f12cb",
+      "model_type": "mixture_of_experts",
+      "display": {
+        "type_symbol": "square.stack.3d.up",
+        "capability_symbols": {
+          "chat": "bubble.left.and.bubble.right",
+          "speculation": "bolt.fill",
+          "streaming": "waveform",
+          "thinking": "point.3.connected.trianglepath.dotted",
+          "tools": "wrench.and.screwdriver"
+        }
+      },
+      "amesh_profile_ids": []
+    },
+    {
+      "id": "inkling2-small",
+      "name": "Inkling2 Small",
+      "path": "cards/inkling2-small.json",
+      "sha256": "ffe56bf01af56649bb03114f4f19a8583b828d59c31e6485f13a653b7eceb456",
+      "model_type": "mixture_of_experts",
+      "display": {
+        "type_symbol": "square.stack.3d.up",
+        "capability_symbols": {
+          "chat": "bubble.left.and.bubble.right",
+          "speculation": "bolt.fill",
+          "streaming": "waveform",
+          "thinking": "point.3.connected.trianglepath.dotted",
+          "tools": "wrench.and.screwdriver"
+        }
+      },
+      "amesh_profile_ids": []
+    },
+    {
+      "id": "lfm3-1.7b",
+      "name": "LFM3 1.7B",
+      "path": "cards/lfm3-1.7b.json",
+      "sha256": "4c6c525e99e50e59afb98eb9385b802b494d34657e35aa3ef0f07037ef46655d",
+      "model_type": "dense",
+      "display": {
+        "type_symbol": "square.stack.3d.up",
+        "capability_symbols": {
+          "chat": "bubble.left.and.bubble.right",
+          "speculation": "bolt.fill",
+          "streaming": "waveform",
+          "thinking": "point.3.connected.trianglepath.dotted",
+          "tools": "wrench.and.screwdriver"
+        }
+      },
+      "amesh_profile_ids": []
+    },
+    {
+      "id": "muse-glimmer-1.5",
+      "name": "Muse Glimmer 1.5",
+      "path": "cards/muse-glimmer-1.5.json",
+      "sha256": "7f39f8ecb3075b41dc09d29510bdffc8903d601ea41572935cde557e3c621e77",
+      "model_type": "dense",
+      "display": {
+        "type_symbol": "square.stack.3d.up",
+        "capability_symbols": {
+          "chat": "bubble.left.and.bubble.right",
+          "speculation": "bolt.fill",
+          "streaming": "waveform",
+          "thinking": "point.3.connected.trianglepath.dotted",
+          "tools": "wrench.and.screwdriver"
+        }
+      },
+      "amesh_profile_ids": []
+    },
     {
       "id": "qwen3.6-27b",
       "name": "Qwen 3.6 27B",
@@ -46,6 +118,24 @@
         "yukon-qwen3_8-27b-4bit",
         "yukon-qwen3_8-27b-mtp-4bit"
       ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "path": "cards/qwen4-35b-a3b.json",
+      "sha256": "2867b44f10b114e81937f6c43a8b6b1eb2ee26cb6aa8118f86c482034ea143a9",
+      "model_type": "mixture_of_experts",
+      "display": {
+        "type_symbol": "square.stack.3d.up",
+        "capability_symbols": {
+          "chat": "bubble.left.and.bubble.right",
+          "speculation": "bolt.fill",
+          "streaming": "waveform",
+          "thinking": "point.3.connected.trianglepath.dotted",
+          "tools": "wrench.and.screwdriver"
+        }
+      },
+      "amesh_profile_ids": []
     }
   ]
 }
