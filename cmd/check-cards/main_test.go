@@ -29,7 +29,15 @@ func publishedCard(t *testing.T, filename string) card {
 
 func TestPublishedCardsPassSemantics(t *testing.T) {
 	profiles := make(map[string]string)
-	for _, filename := range []string{"qwen3.6-27b.json", "qwen3.8-27b.json"} {
+	for _, filename := range []string{
+		"inkling2-mini.json",
+		"inkling2-small.json",
+		"lfm3-1.7b.json",
+		"muse-glimmer-1.5.json",
+		"qwen3.6-27b.json",
+		"qwen3.8-27b.json",
+		"qwen4-35b-a3b.json",
+	} {
 		if err := verify(publishedCard(t, filename), profiles); err != nil {
 			t.Fatalf("%s: %v", filename, err)
 		}

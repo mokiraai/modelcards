@@ -1,0 +1,183 @@
+{
+  "$schema": "../schemas/model-card.schema.json",
+  "schema_version": 1,
+  "kind": "amesh.model-card",
+  "id": "inkling2-small",
+  "name": "Inkling2 Small",
+  "model_type": "mixture_of_experts",
+  "display": {
+    "type_symbol": "square.stack.3d.up",
+    "capability_symbols": {
+      "chat": "bubble.left.and.bubble.right",
+      "speculation": "bolt.fill",
+      "streaming": "waveform",
+      "thinking": "point.3.connected.trianglepath.dotted",
+      "tools": "wrench.and.screwdriver"
+    }
+  },
+  "selection": {
+    "policy": "fastest_validated",
+    "metric": "decode_tokens_per_second",
+    "required_checks": [
+      "local_output_fidelity",
+      "openai_api",
+      "streaming",
+      "usage",
+      "output_limit",
+      "stream_cancel_recovery",
+      "typed_tool_continuation",
+      "gui_launch",
+      "private_mesh"
+    ],
+    "comparable_fields": [
+      "target.notes",
+      "hardware",
+      "sampling",
+      "concurrency",
+      "workload_id",
+      "measurement.method",
+      "measurement.cache_policy",
+      "measurement.includes_reasoning"
+    ],
+    "fallback_policy": "visible_reason_required"
+  },
+  "recipes": [
+    {
+      "id": "inkling2-small-2bit",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "inkling2-small",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "mixed affine; root bits 2, embeddings and some projections at 8 bits",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/inkling2-small on the Mac Studio. About 100 GB. model_type inkling2. text_config.n_routed_experts is 384 and num_experts_per_tok is 8. The default 50 GiB weight budget refused it. A second run raised FML_MODEL_BUDGET_BYTES to 128849018880, loaded the tensors, and then panicked."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "failed",
+          "evidence_ids": [
+            "inkling2-small-2bit-fail-20261225"
+          ],
+          "notes": "The process panicked in inkling2_loop forward after the tensors were resident. No warm samples."
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only. No speed was recorded."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "inkling2-small-2bit-fail-20261225",
+      "kind": "local_functional",
+      "state": "failed",
+      "recorded_at": "2026-12-25T10:50:06Z",
+      "recipe_ids": [
+        "inkling2-small-2bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf load of ~/models/inkling2-small",
+      "notes": "Driver recorded rc=1 at 2026-12-25T10:49:01Z. That first stderr said the weights were 107238344084 bytes, over the 53687091200 byte default budget; the budget rerun replaced that receipt. The surviving stdout is the second attempt with FML_MODEL_BUDGET_BYTES=128849018880: load_phases_ms total 30161.5, then panic at vendor/mlx-lm/src/arch/inkling2_loop/forward.rs:1453:39, message Mini attend clip, rc=101 at 2026-12-25T10:50:06Z. The weights report model_type inkling2. The panic is in inkling2_loop. No decode samples. Ollama remained running."
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "$schema": "../schemas/model-card.schema.json",
+  "schema_version": 1,
+  "kind": "amesh.model-card",
+  "id": "qwen4-35b-a3b",
+  "name": "Qwen4 35B A3B",
+  "model_type": "mixture_of_experts",
+  "display": {
+    "type_symbol": "square.stack.3d.up",
+    "capability_symbols": {
+      "chat": "bubble.left.and.bubble.right",
+      "speculation": "bolt.fill",
+      "streaming": "waveform",
+      "thinking": "point.3.connected.trianglepath.dotted",
+      "tools": "wrench.and.screwdriver"
+    }
+  },
+  "selection": {
+    "policy": "fastest_validated",
+    "metric": "decode_tokens_per_second",
+    "required_checks": [
+      "local_output_fidelity",
+      "openai_api",
+      "streaming",
+      "usage",
+      "output_limit",
+      "stream_cancel_recovery",
+      "typed_tool_continuation",
+      "gui_launch",
+      "private_mesh"
+    ],
+    "comparable_fields": [
+      "target.notes",
+      "hardware",
+      "sampling",
+      "concurrency",
+      "workload_id",
+      "measurement.method",
+      "measurement.cache_policy",
+      "measurement.includes_reasoning"
+    ],
+    "fallback_policy": "visible_reason_required",
+    "default_workload_id": "fml-macstudio-ok-128-greedy",
+    "default_workload_label": "OK prompt, 128 greedy tokens"
+  },
+  "recipes": [
+    {
+      "id": "qwen4-4bit-onepass",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "qwen4-4bit-onepass-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "Qwen4-35B-A3B-4bit",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "MLX affine 4-bit, group size 64",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/Qwen4-35B-A3B-4bit on the Mac Studio. One-pass 4-bit directory, about 30 GB."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested."
+    },
+    {
+      "id": "qwen4-mixed-2bit",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "qwen4-mixed-2bit-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "qwen4-2bit",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "mixed affine; 72 tensors at 2 bits, plus 8-bit, 6-bit, 4-bit, and 3-bit tensors",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/qwen4-2bit on the Mac Studio. Directory name is qwen4-2bit. The config root says bits 4. A tensor histogram counted 382 tensors at 8 bits, 173 at 6, 91 at 4, 72 at 2, and 48 at 3. About 23 GB."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested."
+    },
+    {
+      "id": "qwen4-4bit-campaign",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "qwen4-4bit-campaign-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "qwen4-35b-a3b",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "MLX affine 4-bit, group size 64",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/qwen4-35b-a3b on the Mac Studio. Campaign checkpoint, about 29 GB. Config sha256 prefix 6c98d643d765. Not the same tree as adaptive-qwen4."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested."
+    },
+    {
+      "id": "qwen4-adaptive",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "qwen4-adaptive-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "binary_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+        "notes": "Measured binary is native_perf sha256 c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. That worktree was dirty when the binary was built on 2026-12-25, including native_perf.rs and Metal timing hooks. The commit alone does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; every completed sample in this run reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "adaptive-qwen4",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "MLX affine 4-bit, group size 64",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are the local directory ~/models/adaptive-qwen4 on the Mac Studio. Same config sha256 prefix 6c98d643d765 as qwen4-35b-a3b, different weight tree, about 29 GB."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "qwen4-4bit-onepass-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T10:47:16Z",
+      "recipe_ids": [
+        "qwen4-4bit-onepass"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 91.713,
+        "minimum": 91.699,
+        "maximum": 91.877
+      },
+      "notes": "Warm decode_tok_s samples: 91.877 / 91.699 / 91.713. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "qwen4-mixed-2bit-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T10:47:23Z",
+      "recipe_ids": [
+        "qwen4-mixed-2bit"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 117.075,
+        "minimum": 117.061,
+        "maximum": 117.279
+      },
+      "notes": "Warm decode_tok_s samples: 117.075 / 117.279 / 117.061. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "qwen4-4bit-campaign-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T10:47:35Z",
+      "recipe_ids": [
+        "qwen4-4bit-campaign"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 92.065,
+        "minimum": 92.041,
+        "maximum": 92.177
+      },
+      "notes": "Warm decode_tok_s samples: 92.177 / 92.065 / 92.041. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "qwen4-adaptive-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T10:47:48Z",
+      "recipe_ids": [
+        "qwen4-adaptive"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "harness_executable_sha256": "c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114",
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 81.736,
+        "minimum": 81.549,
+        "maximum": 81.964
+      },
+      "notes": "Warm decode_tok_s samples: 81.964 / 81.549 / 81.736. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    }
+  ]
+}

@@ -15,6 +15,11 @@ download, install, launch, or sharing authority.
 | --- | --- |
 | [Qwen 3.6 27B](cards/qwen3.6-27b.json) | Validated serial API baseline; failed MLX-Node MTP comparisons at depths 1, 3 and 5 |
 | [Qwen 3.8 27B](cards/qwen3.8-27b.json) | Validated NativeV4/APIv5 MTP serving recipe and serial baseline; separate standalone MTP worker; failed MLX-Node DFlash2 comparison |
+| [Qwen4 35B A3B](cards/qwen4-35b-a3b.json) | Comparison-only FML native_perf decode on four local packs. No helper profile |
+| [Muse Glimmer 1.5](cards/muse-glimmer-1.5.json) | Comparison-only FML decode. The 4-bit pack failed cache parity. The 3-bit pack passed the decode check |
+| [Inkling2 Mini](cards/inkling2-mini.json) | Comparison-only FML decode for the 4-bit and mixed 2-bit packs. The 3-bit pack failed to load |
+| [Inkling2 Small](cards/inkling2-small.json) | Comparison-only. No passing speed. The load panicked before decode |
+| [LFM3 1.7B](cards/lfm3-1.7b.json) | Comparison-only FML native_perf decode. Configured context was not measured |
 
 ## Choose the fastest validated recipe
 
@@ -127,6 +132,8 @@ real limits; other recipes need known positive limits. Keep those values unknown
 in the interface. An artifact's advertised context is not a tested serving limit.
 
 ## Current evidence
+
+The 2026-12-25 Qwen4, Muse Glimmer, Inkling2, and LFM3 cards are comparison-only FML `native_perf` receipts from one Mac Studio (Apple M5 Max, 128 GB, macOS 27.3.1). They measure singleton greedy decode of 128 tokens after the prompt `Reply with exactly OK.`, with the drafter argument `-`. They do not establish API, tool, streaming, or GUI support, and they map to no helper profile. Inkling2 Small and Inkling2 Mini 3-bit produced no decode rate. Muse Glimmer 4-bit printed a rate and then failed cache parity, so that rate is a failed result. The median uses the three warm uncached samples and leaves out the cold baseline and the persistent-cache samples.
 
 The earlier serial short and long results were measured on an M4 Max with 40 GPU cores and 128 GiB of
 unified memory, running macOS 15.4.1. They use one request at a time, temperature
