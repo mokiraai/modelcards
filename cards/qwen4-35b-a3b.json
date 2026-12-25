@@ -495,6 +495,343 @@
         }
       },
       "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested."
+    },
+    {
+      "id": "qwen4-mixed-24gb",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "qwen4-mixed-24gb-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "notes": "This later binary's executable SHA-256 was not recorded. Do not reuse c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114; that digest is only the earlier serial binary. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. The worktree was dirty, so the commit does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; completed samples reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "qwen4-35b-a3b-2bit-24gb",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "mixed affine; histogram matches qwen4-2bit, not uniform 2-bit",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are ~/models/qwen4-35b-a3b-2bit-24gb on the Mac Studio, 24,842,219,812 bytes, downloaded from VisualInference/Qwen4-35B-A3B-MLX-2bit-24GB. model_type is qwen4_moe. Tensor histogram is 382 at 8, 173 at 6, 91 at 4, 72 at 2, and 48 at 3, the same counts as ~/models/qwen4-2bit. The directory name says 2-bit. The pack is mixed."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested. Warm median 116.746. This is a second measurement of the mixed histogram, not a uniform 2-bit pack."
+    },
+    {
+      "id": "qwen4-3bit-text",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "notes": "This later binary's executable SHA-256 was not recorded. Do not reuse c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114; that digest is only the earlier serial binary. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. The worktree was dirty, so the commit does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; completed samples reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "qwen4-35b-a3b-3bit-text",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "MLX affine 3-bit, group size 64, text only",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are ~/models/qwen4-35b-a3b-3bit-text on the Mac Studio, 24,348,987,618 bytes, downloaded from mlx-community/Qwen4-35B-A3B-3bit-text. model_type is qwen4_moe. Root quantization is affine bits 3 group 64, with no per-layer override map. The vision sibling mlx-community/Qwen4-35B-A3B-3bit was not downloaded."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "failed",
+          "evidence_ids": [
+            "qwen4-3bit-text-ple-fail-20261225"
+          ],
+          "notes": "Load failed before any token. Resident PLE head 0 was rejected."
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only. No decode rate. The embedding gate was cleared on a later binary. The load still fails on the resident PLE layout."
+    },
+    {
+      "id": "qwen4-3bit-text-fallback",
+      "role": "candidate",
+      "amesh_profile_ids": [],
+      "benchmark_ids": [
+        "qwen4-3bit-text-fallback-ok128-20261225"
+      ],
+      "capabilities": {
+        "chat": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "tools": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "thinking": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "concurrency": 1,
+      "context_tokens": null,
+      "min_unified_memory_gib": null,
+      "engine": {
+        "backend": "fml-native",
+        "product": "fml",
+        "source_url": "https://github.com/mokiraai/engines",
+        "source_revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "notes": "This later binary's executable SHA-256 was not recorded. Do not reuse c486779afbf29bddcf2a4c7b5de5c82fbdd379201f7db79c33bb743cbc008114; that digest is only the earlier serial binary. source_revision is engines commit c8ee9af5f81c67a00e6d1fc51942d1cad1954f83 on branch b2-fuse-qwen4-moe-topk-gateup. The worktree was dirty, so the commit does not reproduce this binary. Env FML_QWEN4_DEVICE_TIMESTAMPS, FML_METAL_CAPTURE, FML_DFLASH2, FML_DSPARK, FML_PROMPT_LOOKUP, and FML_ADAPTIVE_DEPTH were unset. The workload JSON still prints drafter other and draft_depth 7; completed samples reported rounds=0, drafted=0, accepted=0."
+      },
+      "launch": {
+        "availability": "comparison_only",
+        "protocol": "mlxfast_jsonl",
+        "argv": [
+          "native_perf",
+          "{model_dir}",
+          "-",
+          "128",
+          "Reply with exactly OK."
+        ],
+        "parameters": {
+          "measured_program": "fml native_perf",
+          "model_dir": "qwen4-35b-a3b-3bit-text",
+          "drafter_argument": "-",
+          "max_tokens": 128,
+          "prompt": "Reply with exactly OK.",
+          "protocol_note": "The schema has no native_perf protocol. argv is the command that ran. This recipe does not launch an MLX-Node JSONL server or an OpenAI endpoint."
+        }
+      },
+      "sampling": {
+        "mode": "greedy",
+        "temperature": 0,
+        "unsupported_policy": "reject"
+      },
+      "speculation": {
+        "method": "none"
+      },
+      "target": {
+        "repository": "local/macstudio-weights",
+        "revision": "c8ee9af5f81c67a00e6d1fc51942d1cad1954f83",
+        "quantization": "MLX affine 3-bit, group size 64, text only",
+        "notes": "No weight-repository commit is stored in config.json. revision is the FML source commit recorded above, not a digest of the weights. Weights are ~/models/qwen4-35b-a3b-3bit-text on the Mac Studio, 24,348,987,618 bytes, downloaded from mlx-community/Qwen4-35B-A3B-3bit-text. model_type is qwen4_moe. Root quantization is affine bits 3 group 64, with no per-layer override map. The vision sibling mlx-community/Qwen4-35B-A3B-3bit was not downloaded. A later binary admits affine 3-bit group-64 resident PLE heads as packed width 12 and dequantizes them on the per-head path."
+      },
+      "validation": {
+        "local_output_fidelity": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "openai_api": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "streaming": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "usage": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "output_limit": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "stream_cancel_recovery": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "typed_tool_continuation": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "gui_launch": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "private_mesh": {
+          "state": "not_tested",
+          "evidence_ids": []
+        },
+        "same_workload_speedup": {
+          "state": "not_tested",
+          "evidence_ids": []
+        }
+      },
+      "notes": "Comparison-only FML decode. No Amesh profile is mapped. Serving checks are not_tested. Warm median 56.363 on the per-head PLE fallback. The fused 4-bit PLE kernel was not changed. This is slower than the mixed histogram at 117.075, uniform 4-bit at 91.713, and adaptive at 81.736."
     }
   ],
   "evidence": [
@@ -649,6 +986,100 @@
         "maximum": 81.964
       },
       "notes": "Warm decode_tok_s samples: 81.964 / 81.549 / 81.736. rounds=0 drafted=0 accepted=0. Receipt under ~/runs/fml-100-remote-mac/nokira-serial-2026-12-25/ on the Mac Studio. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "qwen4-mixed-24gb-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T11:50:16Z",
+      "recipe_ids": [
+        "qwen4-mixed-24gb"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 116.746,
+        "minimum": 116.72,
+        "maximum": 116.765
+      },
+      "notes": "Warm decode_tok_s samples: 116.720 / 116.746 / 116.765. rounds=0 drafted=0 accepted=0. Receipt ~/runs/fml-100-remote-mac/qwen4-35b-a3b-2bit-24gb.stdout.log on the Mac Studio. The executable SHA-256 of this binary was not recorded. This is not an API, tool, or GUI result."
+    },
+    {
+      "id": "qwen4-3bit-text-ple-fail-20261225",
+      "kind": "local_functional",
+      "state": "failed",
+      "recorded_at": "2026-12-25T11:53:28Z",
+      "recipe_ids": [
+        "qwen4-3bit-text"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf load of ~/models/qwen4-35b-a3b-3bit-text after the embedding-bit derivation",
+      "notes": "stderr: unsupported weights format: resident PLE head 0 has an incompatible quantized layout. No decode samples. Receipt ~/runs/fml-100-remote-mac/qwen4-35b-a3b-3bit-text-embedding-fix.stderr.log. An earlier binary on the same directory failed first with: unsupported quantization: Qwen4 embeddings require 4-bit group-64 weights. That embedding gate is cleared. The executable SHA-256 of the later binary was not recorded."
+    },
+    {
+      "id": "qwen4-3bit-text-fallback-ok128-20261225",
+      "kind": "local_benchmark",
+      "state": "passed",
+      "workload_id": "fml-macstudio-ok-128-greedy",
+      "recorded_at": "2026-12-25T13:25:23Z",
+      "recipe_ids": [
+        "qwen4-3bit-text-fallback"
+      ],
+      "hardware": {
+        "platform": "darwin/arm64",
+        "chip": "Apple M5 Max",
+        "unified_memory_gib": 128,
+        "os": "macOS 27.3.1 (26C91)",
+        "notes": "Mac Studio, Model Identifier Mac17,14. GPU core count was not read from this machine for this card."
+      },
+      "validated_capabilities": [],
+      "validated_checks": [],
+      "scope": "FML native_perf on one Mac Studio, drafter argument -, prompt Reply with exactly OK., 128 greedy tokens, one model process at a time. Ollama serve stayed up and held no model.",
+      "measurement": {
+        "metric": "decode_tokens_per_second",
+        "method": "native_perf host wall clock over 128 generated tokens. The log prints one cold baseline, three warm uncached samples, then persistent-cache samples. Value is the median of the three warm uncached decode_tok_s samples. Persistent-cache samples are excluded.",
+        "aggregation": "median of three warm uncached samples",
+        "measured_runs": 3,
+        "warmup_runs": 1,
+        "concurrency": 1,
+        "sampling": "greedy temperature 0, no chat template",
+        "cache_policy": "Both cache_parity and persistent_cache_parity were true.",
+        "includes_reasoning": false,
+        "prompt_tokens": 5,
+        "completion_tokens": 128,
+        "value": 56.363,
+        "minimum": 56.351,
+        "maximum": 56.439
+      },
+      "notes": "Warm decode_tok_s samples: 56.363 / 56.351 / 56.439. rounds=0 drafted=0 accepted=0. Cold baseline 56.063 and persistent-cache 56.082 are excluded. Receipt ~/runs/fml-100-remote-mac/qwen4-35b-a3b-3bit-text-ple-fix.stdout.log on the Mac Studio. The executable SHA-256 of this binary was not recorded. This is not an API, tool, or GUI result."
     }
   ]
 }

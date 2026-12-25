@@ -3,14 +3,14 @@
   "schema_version": 1,
   "kind": "amesh.model-card-index",
   "authority": "display_only",
-  "generated_at": "2026-12-25T10:56:21Z",
+  "generated_at": "2026-12-25T13:26:20Z",
   "repository": "https://github.com/byollm/modelcards",
   "cards": [
     {
       "id": "inkling2-mini",
       "name": "Inkling2 Mini",
       "path": "cards/inkling2-mini.json",
-      "sha256": "8861e1abad2fa76612869e43cb86a08ba508b9950a10cee25c1cd49b9cf8c9a2",
+      "sha256": "8a8f962fdc93a168aec19b83cf95410aa2a671cde29e6db833e7ebf9271f12cb",
       "model_type": "mixture_of_experts",
       "display": {
         "type_symbol": "square.stack.3d.up",
@@ -123,7 +123,7 @@
       "id": "qwen4-35b-a3b",
       "name": "Qwen4 35B A3B",
       "path": "cards/qwen4-35b-a3b.json",
-      "sha256": "6dd47e91642f785b1ed8804a21a54d8f8dbec22aa8688af7e4cece2797a34ff5",
+      "sha256": "2867b44f10b114e81937f6c43a8b6b1eb2ee26cb6aa8118f86c482034ea143a9",
       "model_type": "mixture_of_experts",
       "display": {
         "type_symbol": "square.stack.3d.up",

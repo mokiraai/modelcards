@@ -15,9 +15,9 @@ download, install, launch, or sharing authority.
 | --- | --- |
 | [Qwen 3.6 27B](cards/qwen3.6-27b.json) | Validated serial API baseline; failed MLX-Node MTP comparisons at depths 1, 3 and 5 |
 | [Qwen 3.8 27B](cards/qwen3.8-27b.json) | Validated NativeV4/APIv5 MTP serving recipe and serial baseline; separate standalone MTP worker; failed MLX-Node DFlash2 comparison |
-| [Qwen4 35B A3B](cards/qwen4-35b-a3b.json) | Comparison-only FML native_perf decode on four local packs. No helper profile |
+| [Qwen4 35B A3B](cards/qwen4-35b-a3b.json) | Comparison-only FML native_perf decode. Mixed histogram is the fastest measured pack. The VisualInference 24 GB directory is that same histogram. The 3-bit text pack failed, then decoded at 56.363 tok/s on the per-head PLE path |
 | [Muse Glimmer 1.5](cards/muse-glimmer-1.5.json) | Comparison-only FML decode. The 4-bit pack failed cache parity. The 3-bit pack passed the decode check |
-| [Inkling2 Mini](cards/inkling2-mini.json) | Comparison-only FML decode for the 4-bit and mixed 2-bit packs. The 3-bit pack failed to load |
+| [Inkling2 Mini](cards/inkling2-mini.json) | Comparison-only FML decode. The first 3-bit load failed. A later binary derived the affine bits and passed, slower than 4-bit |
 | [Inkling2 Small](cards/inkling2-small.json) | Comparison-only. No passing speed. The load panicked before decode |
 | [LFM3 1.7B](cards/lfm3-1.7b.json) | Comparison-only FML native_perf decode. Configured context was not measured |
 
@@ -133,7 +133,7 @@ in the interface. An artifact's advertised context is not a tested serving limit
 
 ## Current evidence
 
-The 2026-12-25 Qwen4, Muse Glimmer, Inkling2, and LFM3 cards are comparison-only FML `native_perf` receipts from one Mac Studio (Apple M5 Max, 128 GB, macOS 27.3.1). They measure singleton greedy decode of 128 tokens after the prompt `Reply with exactly OK.`, with the drafter argument `-`. They do not establish API, tool, streaming, or GUI support, and they map to no helper profile. Inkling2 Small and Inkling2 Mini 3-bit produced no decode rate. Muse Glimmer 4-bit printed a rate and then failed cache parity, so that rate is a failed result. The median uses the three warm uncached samples and leaves out the cold baseline and the persistent-cache samples.
+The 2026-12-25 Qwen4, Muse Glimmer, Inkling2, and LFM3 cards are comparison-only FML `native_perf` receipts from one Mac Studio (Apple M5 Max, 128 GB, macOS 27.3.1). They measure singleton greedy decode of 128 tokens after the prompt `Reply with exactly OK.`, with the drafter argument `-`. They do not establish API, tool, streaming, or GUI support, and they map to no helper profile. Inkling2 Small produced no decode rate. Inkling2 Mini 3-bit failed on the first binary because gather_qmm forced bits 2. A later binary derived bits and group size. That run's warm median is 71.588, slower than the same binary's 4-bit median of 75.509. The mixed Mini pack remeasured at 71.888. VisualInference/Qwen4-35B-A3B-MLX-2bit-24GB is 24,842,219,812 bytes and the same mixed histogram as the local qwen4-2bit directory, warm median 116.746. It is not uniform 2-bit. mlx-community/Qwen4-35B-A3B-3bit-text is 24,348,987,618 bytes. The embedding gate was cleared. The first rebuilt binary still rejected resident PLE head 0. A later binary admits 3-bit group-64 heads as 12 packed words and dequantizes them on the per-head path. The fused 4-bit kernel is unchanged. Warm samples 56.363 / 56.351 / 56.439, median 56.363, both cache checks true. That is slower than the mixed pack. Muse Glimmer 4-bit printed a rate and then failed cache parity, so that rate is a failed result. The median uses the three warm uncached samples and leaves out the cold baseline and the persistent-cache samples. Later receipts do not reuse the first binary's SHA-256, which was not recorded for those rebuilds.
 
 The earlier serial short and long results were measured on an M4 Max with 40 GPU cores and 128 GiB of
 unified memory, running macOS 15.4.1. They use one request at a time, temperature
